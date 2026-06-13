@@ -42,3 +42,11 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Node leftovers
+node_modules/
+package.json
+package-lock.json
+
+# Per-brand secrets (use env/*.example.json as templates)
+env/*.env.json

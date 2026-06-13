@@ -1,45 +1,109 @@
-<h1 align="center">
-<br>
-  
-<br>
-<br>
-DAWAIK  Dashboard Pharmacy 
-</h1>
+# Control Center
 
-<p align="center">
-Application created for the purpose of LATi stududents, an ecommerce store
-</p>
-<p>
- DAWAIK is an application for selling drugs and medical supplies online. The application helps users to obtain the medicines they need easily and conveniently
+تطبيق إدارة الشركة (ERP مبسّط) لشركتي **TechGate** و**فكرة** من **كود واحد** عبر نظام هوية (white-label).
+كل شركة لها اسمها وشعارها وألوانها وقاعدة بياناتها المنفصلة — لكن نفس الكود ونفس الكتالوج (WooCommerce).
 
-DAWAIK Dashboard is an application for admins to take orders and contact clients
-</p>
+Flutter (iPhone + macOS + Web) · Supabase (self-hosted على VPS) · WooCommerce (كتالوج للقراءة فقط).
 
-![1 Main Page of ecommerce app](https://firebasestorage.googleapis.com/v0/b/prts-635dc.appspot.com/o/admin_panel%2F%D8%B5%D9%88%D8%B1%D8%A9%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%202023-05-10%20%D9%81%D9%8A%2014.16.00.jpg?alt=media&token=e14d8d60-bd7c-4f4a-ad79-362a59795f4f)
-![2 Main Page of ecommerce app](https://firebasestorage.googleapis.com/v0/b/prts-635dc.appspot.com/o/admin_panel%2F%D8%B5%D9%88%D8%B1%D8%A9%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%202023-05-10%20%D9%81%D9%8A%2014.16.36.jpg?alt=media&token=8bd71f62-a179-4b7c-856c-4fa6276d8189)
-![3 Main Page of ecommerce app](https://firebasestorage.googleapis.com/v0/b/prts-635dc.appspot.com/o/admin_panel%2F%D8%B5%D9%88%D8%B1%D8%A9%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%202023-05-iii%D9%81%D9%8A%2014.16.36.jpg?alt=media&token=cbd71b37-bb63-4bd7-939a-7f96a599c24a)
-![4 Main Page of ecommerce app](https://firebasestorage.googleapis.com/v0/b/prts-635dc.appspot.com/o/admin_panel%2F%E2%80%8F%E2%80%8F''%20-%20%D9%86%D8%B3%D8%AE%D8%A9.jpg?alt=media&token=9908fe42-217f-4521-808a-949a582df6ea)
-![5 Main Page of ecommerce app](https://firebasestorage.googleapis.com/v0/b/prts-635dc.appspot.com/o/admin_panel%2F%E2%80%8F%E2%80%8F%D8%B5%D9%88%D8%B1%D8%A9%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%202023-05-10%20%D9%81%D9%8A%2014.16.02%20-%20%D9%86%D8%B3%D8%AE%D8%A9.jpg?alt=media&token=f04352b3-af39-448a-aa6c-7f24c3456d2b)
+---
 
+## الهويتان
 
+| | TechGate | فكرة |
+|---|---|---|
+| المعرّف (`BRAND`) | `techgate` | `fekra` |
+| الألوان | برتقالي / أسود | أخضر زرعي / أبيض |
+| البادئة | `TG-Q` / `TG-INV` | `FK-Q` / `FK-INV` |
+| Supabase | instance خاص بـ TechGate | instance خاص بفكرة |
+| WooCommerce | نفس متجر techgate.ly (مفاتيح خاصة) | نفس المتجر (مفاتيح خاصة) |
 
+اختيار الهوية وقت البناء عبر `--dart-define=BRAND=techgate|fekra`. كل ما يميّز شركة عن أخرى محصور في
+`lib/core/brand/brand_config.dart` و`lib/core/brand/brands.dart`.
 
+## ما المنجز في مرحلة الأساس
 
-## Tools
-- Firebase
-- **Flutter Web**
-- VS Code
+- نظام الهوية (BrandConfig) — قلب التصميم.
+- ثيم فاتح/داكن مولّد من ألوان كل شركة، عربي RTL أولًا (خط Tajawal).
+- هيكل التطبيق: تسجيل دخول (Supabase) + قائمة جانبية + لوحة رئيسية + إعدادات.
+- محرك قوالب PDF يقرأ من الهوية + قالب عرض سعر عربي شغّال (نفس القالب يطلع بألوان وشعار أي شركة).
+- شاشة منتجات WooCommerce (قراءة فقط) مع بحث وصفحات متتالية.
 
-## Getting started
+## الإعداد
 
-1. Clone this repo using `https://github.com/abdzzzz/admin_panel.git`
-2. Open Folder By **VS Code**<br />
-3. Run `Flutter run -d chrome --web renderer html` in **terminal** to install dependencies<br />
-6. Open Folder**lib** Then open **main**file and Press **CTRL+R**in Windows or**Command+R**in Mac
+1. **Flutter 3.3+** (Dart 3). تأكد: `flutter --version`.
+2. جهّز ملفات الأسرار لكل شركة (لا تُرفع إلى git):
+   ```bash
+   cp env/techgate.env.example.json env/techgate.env.json
+   cp env/fekra.env.example.json    env/fekra.env.json
+   # ثم عدّل القيم: SUPABASE_URL, SUPABASE_ANON_KEY, WOO_CONSUMER_KEY, WOO_CONSUMER_SECRET
+   ```
+3. `flutter pub get`
 
+## التشغيل
 
+```bash
+# TechGate (الافتراضي macOS، أو مرّر الجهاز: chrome / ios …)
+tool/run_techgate.sh
+tool/run_techgate.sh chrome
 
-## Developers
-The application that was created by [**Abdulalrhman Alzentani** ](https://github.com/abdzzzz) &  [**Amaleed Jamila**](https://github.com/amaleedjamila)
-## Programming supervisor
-[**Mohamed Alsaee**](https://github.com/mohamed97alsaee)
+# فكرة
+tool/run_fekra.sh
+tool/run_fekra.sh chrome
+```
+
+أو يدويًا:
+```bash
+flutter run -d macos \
+  --dart-define=BRAND=fekra \
+  --dart-define-from-file=env/fekra.env.json
+```
+
+## قاعدة البيانات (Supabase)
+
+العزل بين الشركتين **فيزيائي**: كل شركة Supabase instance منفصل على الـ VPS. لا يوجد عمود `company_id`.
+نفس ملف الـ migration يُطبَّق على القاعدتين كما هو:
+
+```bash
+psql "$TECHGATE_DB_URL" -f supabase/migrations/0001_foundation.sql
+psql "$FEKRA_DB_URL"    -f supabase/migrations/0001_foundation.sql
+```
+
+## الاختبار والتحقق
+
+```bash
+flutter analyze              # يجب أن يكون نظيفًا
+flutter test                 # وحدات: الهوية + PDF للهويتين + parsing منتجات Woo
+flutter build web --dart-define=BRAND=techgate --dart-define-from-file=env/techgate.env.json
+flutter build web --dart-define=BRAND=fekra    --dart-define-from-file=env/fekra.env.json
+```
+
+شغّل بـ `BRAND=techgate` ثم `BRAND=fekra` ولاحظ تغيّر الألوان والشعار واسم الشركة و PDF عرض السعر —
+**بدون تغيير سطر كود واحد**.
+
+## البنية
+
+```
+lib/
+├── main.dart · app.dart          # الإقلاع + MaterialApp (RTL, themes, router)
+├── core/
+│   ├── brand/                    # BrandConfig + الهويتان + selector  ← قلب النظام
+│   ├── env/                      # أسرار البيئة (dart-define)
+│   ├── theme/                    # ثيم مولّد من الألوان + وضع ليلي
+│   ├── supabase/ · network/      # عملاء الخلفية
+│   ├── pdf/                      # محرك القوالب + قالب عرض السعر
+│   ├── router/ · widgets/        # go_router + الهيكل (sidebar/drawer)
+├── features/
+│   ├── auth/ dashboard/ catalog/ documents/ settings/
+└── l10n/                         # عربي + إنجليزي
+```
+
+## المراحل القادمة
+
+CRM · عروض/فواتير · دفعات/ذمم · مشاريع/زيارات · محاسبة/تقارير · واتساب/قوالب — تُضاف كل واحدة
+كـ `features/<x>/` جديد دون المساس بالباقي.
+
+## ملاحظات
+
+- **CORS:** قد لا يعمل كتالوج WooCommerce على الويب (Chrome) إن لم يضف المتجر ترويسات CORS لـ `wp-json` —
+  يعمل على macOS/iOS بلا مشاكل. الحل لاحقًا: proxy عبر Supabase Edge Function.
+- **مفاتيح Woo** للقراءة فقط (read-only) لأنها قابلة للاستخراج من أي binary.

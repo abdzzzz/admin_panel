@@ -1,0 +1,33 @@
+{
+  "@@locale": "ar",
+  "dashboard": "الرئيسية",
+  "products": "المنتجات",
+  "quotationDemo": "عرض سعر تجريبي",
+  "settings": "الإعدادات",
+  "login": "تسجيل الدخول",
+  "email": "البريد الإلكتروني",
+  "password": "كلمة المرور",
+  "signIn": "دخول",
+  "signOut": "تسجيل الخروج",
+  "darkMode": "الوضع الليلي",
+  "companyInfo": "بيانات الشركة",
+  "welcome": "مرحبًا بك في {appName}",
+  "@welcome": {
+    "placeholders": {
+      "appName": {"type": "String"}
+    }
+  },
+  "emailRequired": "أدخل البريد الإلكتروني",
+  "passwordRequired": "أدخل كلمة المرور",
+  "loginFailed": "فشل تسجيل الدخول — تأكد من البيانات",
+  "searchProducts": "ابحث في المنتجات…",
+  "noProducts": "لا توجد منتجات",
+  "retry": "إعادة المحاولة",
+  "loadError": "حدث خطأ أثناء التحميل",
+  "phone": "الهاتف",
+  "address": "العنوان",
+  "website": "الموقع",
+  "comingSoon": "قريبًا",
+  "envMissingTitle": "إعدادات البيئة ناقصة",
+  "envMissingBody": "شغّل التطبيق بـ --dart-define-from-file=env/<brand>.env.json. المتغيرات الناقصة:"
+}
